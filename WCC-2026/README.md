@@ -27,6 +27,15 @@ python plotar_evolucao_probabilidades.py
 
 This reads `evolucao_probabilidades.csv` and saves `evolucao_probabilidades.png`.
 
+To chart how the three most likely final scores changed over the match:
+
+```
+python plotar_evolucao_placares.py
+```
+
+This reads `evolucao_placares.csv` and saves `evolucao_placares.png`. Each row is a 100% bar with the three most
+likely final scores and the rest grouped as "Outros". Each score keeps the same color in every row.
+
 ## Files
 
 | File | Contents |
@@ -38,6 +47,9 @@ This reads `evolucao_probabilidades.csv` and saves `evolucao_probabilidades.png`
 | `evolucao_probabilidades.csv` | Title chances after each match game, kept by hand for charting. |
 | `plotar_evolucao_probabilidades.py` | Plots the CSV as a line chart. |
 | `evolucao_probabilidades.png` | The chart, regenerated after each game. |
+| `evolucao_placares.csv` | The three most likely final scores after each match game, plus the rest, kept by hand. |
+| `plotar_evolucao_placares.py` | Plots that CSV as one stacked bar per game. |
+| `evolucao_placares.png` | The scores chart, regenerated after each game. |
 
 ## After each match game
 
@@ -60,14 +72,16 @@ All updates are manual:
 2. Update the live ratings in `config.py`.
 3. Run the script and add a row to `evolucao_probabilidades.csv` with the number of games played and the three
    percentages (Sindarov, Gukesh, drawn match).
-4. Run `plotar_evolucao_probabilidades.py` to refresh the chart.
+4. Add a row to `evolucao_placares.csv`. The script prints it ready to paste, under "Linha para
+   evolucao_placares.csv".
+5. Run `plotar_evolucao_probabilidades.py` and `plotar_evolucao_placares.py` to refresh the charts.
 
 ## What it shows
 
 - Current ratings and match score.
 - Probabilities for a single classical game (Sindarov win / draw / Gukesh win), with each player as White.
 - Share of simulations won by each player, and share ending 7–7.
-- The most likely final scores.
+- The most likely final scores, and a ready-made row for `evolucao_placares.csv`.
 
 ## How it works
 
