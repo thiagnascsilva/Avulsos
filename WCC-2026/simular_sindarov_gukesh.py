@@ -35,7 +35,6 @@ GUKESH = "Gukesh"
 JOGADORES = (SINDAROV, GUKESH)
 EMPATE = "Empate"
 RESULTADOS_VALIDOS = ("1-0", "0-1", "1/2-1/2")
-N_PLACARES_DESTAQUE = 3   # placares com coluna própria em evolucao_placares.csv
 
 # (vitória Sindarov, empate, vitória Gukesh)
 Probabilidades = tuple[float, float, float]
@@ -250,24 +249,23 @@ def exibir_simulacao(resultado: dict) -> None:
               f"{formatar_pontos(pontos_g):<3} Gukesh  "
               f"({int(pontos_s + pontos_g):>2} partidas)  {probabilidade:>7}")
 
-    print("\nLinha para evolucao_placares.csv "
-          f"({N_PLACARES_DESTAQUE} mais prováveis + outros):")
-    print(f"  {formatar_linha_placares(resultado)}")
+    print("\nLinhas para evolucao_placares.csv:")
+    for linha in formatar_linhas_placares(resultado):
+        print(f"  {linha}")
 
 
-def formatar_linha_placares(resultado: dict) -> str:
-    """Linha do CSV: partidas jogadas, os placares mais prováveis
-    (placar de Sindarov primeiro) com suas porcentagens, e o resto em outros."""
+def formatar_linhas_placares(resultado: dict) -> list[str]:
+    """Linhas do CSV, uma por placar final (Sindarov primeiro): partidas
+    jogadas, placar e porcentagem. Omite os que arredondam a 0.00."""
     n = resultado["n"]
-    destaque = resultado["placares"].most_common(N_PLACARES_DESTAQUE)
-    campos = [str(resultado["jogadas"])]
-    for (pontos_s, pontos_g), contagem in destaque:
-        campos.append(f"{formatar_pontos(pontos_s)} x "
-                      f"{formatar_pontos(pontos_g)}")
-        campos.append(f"{100 * contagem / n:.2f}")
-    outros = n - sum(contagem for _, contagem in destaque)
-    campos.append(f"{100 * outros / n:.2f}")
-    return ",".join(campos)
+    linhas = []
+    for (pontos_s, pontos_g), contagem in resultado["placares"].most_common():
+        probabilidade = f"{100 * contagem / n:.2f}"
+        if probabilidade == "0.00":
+            break  # em ordem decrescente: os seguintes também arredondam a 0
+        linhas.append(f"{resultado['jogadas']},{formatar_pontos(pontos_s)} x "
+                      f"{formatar_pontos(pontos_g)},{probabilidade}")
+    return linhas
 
 
 # ---------------------------------------------------------------- main
