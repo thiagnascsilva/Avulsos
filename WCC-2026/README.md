@@ -1,4 +1,4 @@
-Last updated: Sunday, November 29, 2026.
+Last updated: Monday, November 30, 2026.
 
 # WCC 2026
 
