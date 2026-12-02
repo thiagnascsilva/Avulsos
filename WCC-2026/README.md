@@ -1,4 +1,4 @@
-Last updated: Monday, November 30, 2026.
+Last updated: Wednesday, December 2, 2026.
 
 # WCC 2026
 
@@ -73,8 +73,8 @@ All updates are manual:
 2. Update the live ratings in `config.py`.
 3. Run the script and add a row to `evolucao_probabilidades.csv` with the number of games played and the three
    percentages (Sindarov, Gukesh, drawn match).
-4. Add the new rows to the end of `evolucao_placares.csv`. The script prints them ready to paste, under
-   "Linhas para evolucao_placares.csv" (one row per final score).
+4. Add the new rows to the end of `evolucao_placares.csv`, one row per final score in the script's list: games
+   played, the score with Sindarov first, and the percentage without `%` (for example `7,7½ x 4½,29.25`).
 5. Run `plotar_evolucao_probabilidades.py` and `plotar_evolucao_placares.py` to refresh the charts.
 
 ## What it shows
@@ -82,7 +82,7 @@ All updates are manual:
 - Current ratings and match score.
 - Probabilities for a single classical game (Sindarov win / draw / Gukesh win), with each player as White.
 - Share of simulations won by each player, and share ending 7–7.
-- The most likely final scores, and the ready-made rows for `evolucao_placares.csv`.
+- The most likely final scores.
 
 ## How it works
 

@@ -249,24 +249,6 @@ def exibir_simulacao(resultado: dict) -> None:
               f"{formatar_pontos(pontos_g):<3} Gukesh  "
               f"({int(pontos_s + pontos_g):>2} partidas)  {probabilidade:>7}")
 
-    print("\nLinhas para evolucao_placares.csv:")
-    for linha in formatar_linhas_placares(resultado):
-        print(f"  {linha}")
-
-
-def formatar_linhas_placares(resultado: dict) -> list[str]:
-    """Linhas do CSV, uma por placar final (Sindarov primeiro): partidas
-    jogadas, placar e porcentagem. Omite os que arredondam a 0.00."""
-    n = resultado["n"]
-    linhas = []
-    for (pontos_s, pontos_g), contagem in resultado["placares"].most_common():
-        probabilidade = f"{100 * contagem / n:.2f}"
-        if probabilidade == "0.00":
-            break  # em ordem decrescente: os seguintes também arredondam a 0
-        linhas.append(f"{resultado['jogadas']},{formatar_pontos(pontos_s)} x "
-                      f"{formatar_pontos(pontos_g)},{probabilidade}")
-    return linhas
-
 
 # ---------------------------------------------------------------- main
 
