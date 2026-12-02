@@ -17,7 +17,7 @@ current score. Rapid and blitz tiebreaks are not simulated, so a 7–7 score cou
 python simular_sindarov_gukesh.py
 ```
 
-Each run plays 100,000 simulated matches (`N_SIMULACOES` in `config.py`).
+Each run plays 10,000,000 simulated matches (about 20 to 50 seconds, depending on how many games are left) (`N_SIMULACOES` in `config.py`).
 
 To chart how the title chances changed over the match:
 
