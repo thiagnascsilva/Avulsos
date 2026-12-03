@@ -1,6 +1,6 @@
 RATINGS = {
-    "Sindarov": 2785,
-    "Gukesh": 2707,
+    "Sindarov": 2784,
+    "Gukesh": 2708,
 }
 
 # Match
